@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shellora | From the Sea, For the Earth</title>
+<meta name="description" content="Beli pupuk kerang Shellora, atau tukarkan cangkang kerang menjadi pupuk atau uang.">
+<meta name="theme-color" content="#0B3C49">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+<!-- Ikon -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-shell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c0-7 4-13 9-13s9 6 9 13z"/><path d="M12 17V5M12 17 7.5 7M12 17l4.5-10M12 17 4.5 11M12 17l7.5-6"/><path d="M3 17q9 5 18 0"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 14H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-3-3"/><path d="M20 16H6l3 3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  </defs>
+</svg>
+
+<!-- Layar pembuka -->
+<div id="splash" role="img" aria-label="Shellora, From the Sea, For the Earth">
+  <div class="splash-inner">
+    <h1 class="splash-word">SHELLORA</h1>
+    <p class="splash-tag">From the Sea, For the Earth</p>
+  </div>
+  <div class="wave-wrap" aria-hidden="true">
+    <svg class="wave" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 60C200 10 400 110 600 60S1000 10 1200 60 1600 110 1800 60 2200 10 2400 60V120H0z"/></svg>
+    <div class="wave-fill"></div>
+  </div>
+  <button class="skip" id="skip" type="button">Lewati</button>
+</div>
+
+<!-- Header -->
+<header class="topbar">
+  <a class="brand" href="#home" data-go="home" aria-label="Shellora, ke beranda">
+    <svg class="brand-mark" aria-hidden="true"><use href="#i-shell"/></svg><span>Shellora</span>
+  </a>
+  <nav class="topnav" aria-label="Menu utama">
+    <button type="button" data-go="home">Beranda</button>
+    <button type="button" data-go="shop">Beli pupuk</button>
+    <button type="button" data-go="exchange">Tukar kerang</button>
+    <button type="button" data-go="history">Riwayat</button>
+  </nav>
+  <div class="top-actions">
+    <button id="btn-login" class="btn btn-primary sm" type="button">Masuk</button>
+    <button id="btn-user" class="userchip hidden" type="button" data-go="account" aria-label="Akun saya">
+      <span id="user-initial" class="avatar">S</span><span id="user-name" class="uname"></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Beranda -->
+  <section class="view" id="view-home" aria-labelledby="home-title">
+    <div class="hero">
+      <div class="hero-copy">
+        <h2 id="home-title">Cangkang kerang bekas, jadi pupuk yang menyuburkan tanah.</h2>
+        <p>Beli pupuk Shellora, atau tukarkan kerangmu dengan pupuk maupun uang.</p>
+        <div class="cta">
+          <button class="btn btn-primary lg" type="button" data-go="shop">Beli pupuk</button>
+          <button class="btn btn-outline lg" type="button" data-go="exchange">Tukar kerang</button>
+        </div>
+      </div>
+      <svg class="hero-art" viewBox="0 0 320 320" role="img" aria-label="Cangkang kerang dengan tunas tumbuh di atasnya">
+        <circle cx="160" cy="165" r="150" fill="#DCEFE3"/>
+        <path d="M60 225C60 145 105 95 160 95s100 50 100 130z" fill="#EFE3D6" stroke="#0B3C49" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M160 225V97M160 225 112 105M160 225l48-120M160 225 78 145M160 225l82-80" stroke="#0B3C49" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M60 225Q160 258 260 225" stroke="#0B3C49" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M160 95V52" stroke="#2E7D4F" stroke-width="5" stroke-linecap="round"/>
+        <path d="M160 66C130 64 118 48 118 34c22 0 40 12 42 32z" fill="#2E7D4F"/>
+        <path d="M160 58c28-2 42-16 44-30-22 0-42 12-44 30z" fill="#3C9A62"/>
+      </svg>
+    </div>
+
+    <h3 class="section-title">Cara kerjanya</h3>
+    <ol class="steps">
+      <li><strong>1. Pilih kebutuhanmu</strong><span>Beli pupuk jadi, atau tukarkan kerang yang kamu punya.</span></li>
+      <li><strong>2. Bayar atau kirim kerang</strong><span>Pilih metode pembayaran, atau minta kerangmu dijemput.</span></li>
+      <li><strong>3. Terima hasilnya</strong><span>Pupuk sampai di rumah, atau uang masuk ke rekening/e-wallet kamu.</span></li>
+    </ol>
+
+    <div class="rate-card" id="home-rates"></div>
+  </section>
+
+  <!-- Beli -->
+  <section class="view hidden" id="view-shop" aria-labelledby="shop-title">
+    <h2 class="page-title" id="shop-title">Beli pupuk Shellora</h2>
+    <p class="lead">Pupuk dari cangkang kerang yang diolah, ramah lingkungan dan aman untuk tanah.</p>
+    <div class="product-grid" id="product-grid"></div>
+    <div class="info-card">
+      <h3>Metode pembayaran</h3>
+      <p id="pay-summary"></p>
+    </div>
+  </section>
+
+  <!-- Tukar -->
+  <section class="view hidden" id="view-exchange" aria-labelledby="ex-title">
+    <h2 class="page-title" id="ex-title">Tukar kerang</h2>
+    <p class="lead">Kerang bersih dan kering bisa kamu tukar menjadi pupuk Shellora atau uang.</p>
+
+    <form id="ex-form" class="panel" novalidate>
+      <div class="field">
+        <label for="ex-kg">Berat kerang (kg)</label>
+        <input id="ex-kg" type="number" inputmode="decimal" min="1" step="0.5" value="5" required>
+        <small class="hint" id="ex-min"></small>
+      </div>
+
+      <fieldset class="field">
+        <legend>Kamu ingin menerima</legend>
+        <div class="choice-row">
+          <label class="choice"><input type="radio" name="ex-result" value="pupuk" checked><span>Pupuk Shellora</span></label>
+          <label class="choice"><input type="radio" name="ex-result" value="uang"><span>Uang</span></label>
+        </div>
+      </fieldset>
+
+      <div class="estimate" id="ex-estimate" aria-live="polite"></div>
+
+      <div id="ex-payout" class="hidden">
+        <div class="field">
+          <label for="ex-pmethod">Cairkan ke</label>
+          <select id="ex-pmethod"></select>
+        </div>
+        <div class="field">
+          <label for="ex-pacc">Nomor rekening / e-wallet</label>
+          <input id="ex-pacc" type="text" inputmode="numeric" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="ex-pname">Nama pemilik rekening</label>
+          <input id="ex-pname" type="text" autocomplete="name">
+        </div>
+      </div>
+
+      <fieldset class="field">
+        <legend>Cara menyerahkan kerang</legend>
+        <div class="choice-row">
+          <label class="choice"><input type="radio" name="ex-handover" value="Dijemput kurir" checked><span>Dijemput kurir</span></label>
+          <label class="choice"><input type="radio" name="ex-handover" value="Antar ke drop point"><span>Antar ke drop point</span></label>
+        </div>
+      </fieldset>
+
+      <div class="field" id="ex-addr-wrap">
+        <label for="ex-addr">Alamat penjemputan</label>
+        <textarea id="ex-addr" rows="3" autocomplete="street-address"></textarea>
+      </div>
+      <p class="hint hidden" id="ex-drop-note">Alamat drop point akan dikirim admin lewat WhatsApp setelah kamu mengajukan penukaran.</p>
+
+      <div class="field">
+        <label for="ex-phone">Nomor WhatsApp</label>
+        <input id="ex-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" required>
+      </div>
+
+      <p class="form-error" id="ex-error" role="alert"></p>
+      <button class="btn btn-primary block lg" type="submit" id="ex-submit">Ajukan penukaran</button>
+      <p class="hint">Jumlah akhir mengikuti hasil penimbangan dan pemeriksaan kerang oleh tim Shellora.</p>
+    </form>
+
+    <div class="info-card">
+      <h3>Syarat kerang</h3>
+      <ul class="plain">
+        <li>Sudah dicuci bersih dari daging dan lumpur.</li>
+        <li>Sudah dikeringkan, tidak berbau busuk.</li>
+        <li>Semua jenis cangkang kerang diterima, misalnya kerang hijau, kerang darah, dan simping.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Riwayat -->
+  <section class="view hidden" id="view-history" aria-labelledby="hist-title">
+    <h2 class="page-title" id="hist-title">Riwayat</h2>
+    <div class="seg" role="tablist" aria-label="Jenis riwayat">
+      <button type="button" role="tab" id="tab-orders" aria-selected="true" data-tab="orders">Pesanan</button>
+      <button type="button" role="tab" id="tab-exchanges" aria-selected="false" data-tab="exchanges">Penukaran</button>
+    </div>
+    <div id="history-list" class="rec-list" aria-live="polite"></div>
+  </section>
+
+  <!-- Akun -->
+  <section class="view hidden" id="view-account" aria-labelledby="acc-title">
+    <h2 class="page-title" id="acc-title">Akun saya</h2>
+    <div class="panel" id="account-box"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p><strong>Shellora</strong> From the Sea, For the Earth</p>
+</footer>
+
+<!-- Navigasi bawah (ponsel) -->
+<nav class="bottomnav" aria-label="Menu utama">
+  <button type="button" data-go="home"><svg aria-hidden="true"><use href="#i-home"/></svg><span>Beranda</span></button>
+  <button type="button" data-go="shop"><svg aria-hidden="true"><use href="#i-bag"/></svg><span>Beli</span></button>
+  <button type="button" data-go="exchange"><svg aria-hidden="true"><use href="#i-swap"/></svg><span>Tukar</span></button>
+  <button type="button" data-go="history"><svg aria-hidden="true"><use href="#i-clock"/></svg><span>Riwayat</span></button>
+</nav>
+
+<!-- Modal masuk -->
+<div class="modal" id="auth" role="dialog" aria-modal="true" aria-labelledby="auth-title" hidden>
+  <div class="sheet">
+    <button class="x" type="button" data-close aria-label="Tutup"><svg><use href="#i-close"/></svg></button>
+    <h2 id="auth-title">Masuk ke Shellora</h2>
+    <div class="seg" role="tablist">
+      <button type="button" role="tab" id="tab-login" aria-selected="true" data-auth="login">Masuk</button>
+      <button type="button" role="tab" id="tab-register" aria-selected="false" data-auth="register">Daftar</button>
+    </div>
+
+    <form id="form-login" novalidate>
+      <div class="field"><label for="l-user">Username</label><input id="l-user" type="text" autocomplete="username" autocapitalize="none" required></div>
+      <div class="field"><label for="l-pass">Kata sandi</label><input id="l-pass" type="password" autocomplete="current-password" required></div>
+      <p class="form-error" id="l-error" role="alert"></p>
+      <button class="btn btn-primary block" type="submit">Masuk</button>
+    </form>
+
+    <form id="form-register" class="hidden" novalidate>
+      <div class="field"><label for="r-name">Nama lengkap</label><input id="r-name" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="r-user">Username</label><input id="r-user" type="text" autocomplete="username" autocapitalize="none" required><small class="hint">4–20 karakter: huruf, angka, titik, atau garis bawah.</small></div>
+      <div class="field"><label for="r-pass">Kata sandi</label><input id="r-pass" type="password" autocomplete="new-password" required><small class="hint">Minimal 6 karakter.</small></div>
+      <p class="form-error" id="r-error" role="alert"></p>
+      <button class="btn btn-primary block" type="submit">Buat akun</button>
+    </form>
+
+    <div class="or"><span>atau</span></div>
+    <div id="g-btn" class="g-box"></div>
+  </div>
+</div>
+
+<!-- Modal checkout -->
+<div class="modal" id="checkout" role="dialog" aria-modal="true" aria-labelledby="co-title" hidden>
+  <div class="sheet wide">
+    <button class="x" type="button" data-close aria-label="Tutup"><svg><use href="#i-close"/></svg></button>
+
+    <form id="co-form" novalidate>
+      <h2 id="co-title">Pembelian</h2>
+      <div class="summary" id="co-summary"></div>
+      <div class="field"><label for="co-name">Nama penerima</label><input id="co-name" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="co-phone">Nomor WhatsApp</label><input id="co-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" required></div>
+      <div class="field"><label for="co-addr">Alamat lengkap</label><textarea id="co-addr" rows="3" autocomplete="street-address" required></textarea></div>
+      <div class="field"><label for="co-note">Catatan untuk penjual (opsional)</label><input id="co-note" type="text"></div>
+      <div id="co-pay"></div>
+      <dl class="totals">
+        <div><dt>Subtotal</dt><dd id="t-sub"></dd></div>
+        <div><dt>Ongkos kirim</dt><dd id="t-ship"></dd></div>
+        <div class="grand"><dt>Total bayar</dt><dd id="t-total"></dd></div>
+      </dl>
+      <p class="form-error" id="co-error" role="alert"></p>
+      <button class="btn btn-primary block lg" type="submit" id="co-submit">Buat pesanan</button>
+    </form>
+
+    <div id="co-done" class="hidden"></div>
+  </div>
+</div>
+
+<!-- Chatbot -->
+<button id="chat-fab" class="chat-fab" type="button" aria-expanded="false" aria-controls="chat-panel">
+  <svg aria-hidden="true"><use href="#i-chat"/></svg><span>Bantuan</span>
+</button>
+<section id="chat-panel" class="chat-panel" aria-label="Asisten Shellora" hidden>
+  <header class="chat-head">
+    <div><strong>Asisten Shellora</strong><small>Tanya cara pakai aplikasi</small></div>
+    <button type="button" class="x inline" id="chat-close" aria-label="Tutup bantuan"><svg><use href="#i-close"/></svg></button>
+  </header>
+  <div class="chat-log" id="chat-log" role="log" aria-live="polite"></div>
+  <div class="chips" id="chat-chips"></div>
+  <form class="chat-form" id="chat-form" autocomplete="off">
+    <label for="chat-input" class="sr">Tulis pertanyaan</label>
+    <input id="chat-input" type="text" placeholder="Tulis pertanyaanmu…" enterkeyhint="send">
+    <button class="btn btn-primary sm" type="submit">Kirim</button>
+  </form>
+</section>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
